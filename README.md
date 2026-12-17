@@ -70,28 +70,34 @@ index.html
 style.css
 mediaqueries.css
 script.js
+robots.txt
+sitemap.xml
 assets/
 README.md
 .github/workflows/deploy-ghpages-on-tag.yml
 ```
 
-## Privacidad de indexación
+## Indexación
 
 El HTML incluye una única directiva:
 
 ```html
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 ```
 
-Solicita a los buscadores compatibles que no indexen la página. No restringe el
-acceso por URL ni sustituye autenticación. No debe bloquearse el rastreo necesario
-para leer esta directiva.
+La versión v0.4.3 aún publicada en producción usa `noindex, nofollow`.
+Esta rama candidata cambia la directiva a `index, follow`, establece
+https://alvarodev.work/ como URL canónica y añade `robots.txt` para permitir
+el rastreo y remitir a `sitemap.xml`, que incluye solo la página principal.
+`index, follow` será la política de producción únicamente después de completar
+PF-6 y desplegar la nueva versión.
 
 ## Despliegue
 
 GitHub Pages utiliza un único workflow de GitHub Actions, activado exclusivamente
-al publicar etiquetas `v*`. Las acciones oficiales preparan y publican un artefacto
-con `index.html`, las hojas de estilo, `script.js` y `assets/`.
+al publicar etiquetas `v*`. En esta rama candidata, el workflow prepara un artefacto
+con `index.html`, las hojas de estilo, `script.js`, `robots.txt`,
+`sitemap.xml` y `assets/` para la próxima publicación.
 La documentación y los archivos administrativos quedan fuera del sitio publicado.
 
 La configuración de Pages debe utilizar `build_type=workflow`. El dominio se
@@ -99,7 +105,7 @@ administra en los ajustes de Pages, sin un archivo CNAME en el repositorio.
 
 ## Versionado
 
-Versión de referencia: **v0.4.1**.
+Versión de referencia: **v0.4.3**.
 
 Los cambios se integran mediante pull requests desde `feature/*` hacia `develop`
 y después hacia `main`, conservando los commits mediante merge normal.
