@@ -31,7 +31,7 @@ jobs:
       - name: Preparar los archivos públicos
         run: |
           mkdir _site
-          cp index.html style.css mediaqueries.css script.js _site/
+          cp index.html style.css mediaqueries.css script.js robots.txt sitemap.xml _site/
           cp -R assets _site/assets
       - name: Cargar el artefacto del sitio
         uses: actions/upload-pages-artifact@v5

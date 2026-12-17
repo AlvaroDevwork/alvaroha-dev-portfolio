@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alvarodev.work/sitemap.xml
